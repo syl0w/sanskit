@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sanskit — Word Roots Journey</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Ambient Background -->
+        <div class="ambient-bg">
+            <div class="floating-char" style="--delay: 0s; --x: 10%; --y: 20%;">ॐ</div>
+            <div class="floating-char" style="--delay: 2s; --x: 85%; --y: 15%;">禅</div>
+            <div class="floating-char" style="--delay: 4s; --x: 75%; --y: 70%;">धर्म</div>
+            <div class="floating-char" style="--delay: 6s; --x: 15%; --y: 75%;">道</div>
+            <div class="floating-char" style="--delay: 8s; --x: 50%; --y: 85%;">योग</div>
+            <div class="floating-char" style="--delay: 1s; --x: 90%; --y: 50%;">轮</div>
+        </div>
+
+        <!-- Welcome/Onboarding Screen -->
+        <div id="screen-welcome" class="screen">
+            <div class="welcome-container">
+                <div class="welcome-header">
+                    <span class="welcome-sanskrit">स्वागतम्</span>
+                    <h1>Welcome to Sanskit</h1>
+                    <p class="welcome-subtitle">Your journey into the roots of language begins here</p>
+                </div>
+
+                <div class="welcome-intro">
+                    <p>Sanskrit is one of the oldest languages in the world, and its words have traveled across continents to shape <strong>English</strong>, <strong>Chinese</strong>, and many other languages.</p>
+                    <p>Before we begin, let's see what you already know with a quick assessment. This will help us personalize your learning journey!</p>
+                </div>
+
+                <div class="welcome-form">
+                    <div class="form-group">
+                        <label for="student-name">What's your name?</label>
+                        <input type="text" id="student-name" placeholder="Enter your name" autocomplete="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="student-age">How old are you?</label>
+                        <select id="student-age">
+                            <option value="">Select your age</option>
+                            <option value="11">11 years old</option>
+                            <option value="12">12 years old</option>
+                            <option value="13">13 years old</option>
+                            <option value="14">14 years old</option>
+                            <option value="15">15 years old</option>
+                            <option value="16">16 years old</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="btn-primary btn-large" id="start-pretest">Begin Assessment →</button>
+                
+                <p class="welcome-note">The assessment takes about 3-5 minutes</p>
+            </div>
+        </div>
+
+        <!-- Pre-Test Assessment Screen -->
+        <div id="screen-pretest" class="screen">
+            <header class="game-header">
+                <div class="test-badge pretest">📋 Initial Assessment</div>
+                <h2>Pre-Learning Test</h2>
+                <div class="test-progress">
+                    <span id="pretest-current">1</span> / <span id="pretest-total">10</span>
+                </div>
+            </header>
+
+            <main class="test-content">
+                <div class="test-intro" id="pretest-intro">
+                    <div class="intro-icon">🎯</div>
+                    <h3>Let's see what you know!</h3>
+                    <p>Answer these questions about word origins. Don't worry if you don't know the answers — that's what you're here to learn!</p>
+                    <button class="btn-primary" id="pretest-start">Start Test</button>
+                </div>
+
+                <div class="test-question-area hidden" id="pretest-question-area">
+                    <div class="test-progress-bar">
+                        <div class="progress-fill" id="pretest-progress-fill"></div>
+                    </div>
+                    
+                    <div class="test-question">
+                        <div class="question-text" id="pretest-question"></div>
+                        <div class="question-word" id="pretest-word"></div>
+                    </div>
+
+                    <div class="test-options" id="pretest-options">
+                        <!-- Options generated here -->
+                    </div>
+                </div>
+
+                <div class="test-complete hidden" id="pretest-complete">
+                    <div class="complete-icon">✓</div>
+                    <h3>Assessment Complete!</h3>
+                    <div class="pretest-score-display">
+                        <div class="score-circle">
+                            <span class="score-number" id="pretest-score">0</span>
+                            <span class="score-label">/ 10</span>
+                        </div>
+                    </div>
+                    <p id="pretest-message">Now let's start your learning journey!</p>
+                    <button class="btn-primary btn-large" id="pretest-continue">Start Learning →</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Post-Test Assessment Screen -->
+        <div id="screen-posttest" class="screen">
+            <header class="game-header">
+                <button class="btn-back" aria-label="Back to menu">←</button>
+                <div class="test-badge posttest">🎓 Final Assessment</div>
+                <h2>Post-Learning Test</h2>
+                <div class="test-progress">
+                    <span id="posttest-current">1</span> / <span id="posttest-total">10</span>
+                </div>
+            </header>
+
+            <main class="test-content">
+                <div class="test-intro" id="posttest-intro">
+                    <div class="intro-icon">🏆</div>
+                    <h3>Ready to show what you've learned?</h3>
+                    <p>Complete this final assessment to see how much you've improved and earn your certificate!</p>
+                    <div class="posttest-requirements">
+                        <div class="requirement met" id="req-words">
+                            <span class="req-icon">✓</span>
+                            <span>Learned 10+ words</span>
+                        </div>
+                        <div class="requirement" id="req-games">
+                            <span class="req-icon">○</span>
+                            <span>Played 3+ game sessions</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary" id="posttest-start">Take Final Test</button>
+                </div>
+
+                <div class="test-question-area hidden" id="posttest-question-area">
+                    <div class="test-progress-bar">
+                        <div class="progress-fill" id="posttest-progress-fill"></div>
+                    </div>
+                    
+                    <div class="test-question">
+                        <div class="question-text" id="posttest-question"></div>
+                        <div class="question-word" id="posttest-word"></div>
+                    </div>
+
+                    <div class="test-options" id="posttest-options">
+                        <!-- Options generated here -->
+                    </div>
+                </div>
+
+                <div class="test-complete hidden" id="posttest-complete">
+                    <div class="complete-icon">🎉</div>
+                    <h3>Congratulations!</h3>
+                    <div class="score-comparison">
+                        <div class="score-box pre">
+                            <span class="score-label">Pre-Test</span>
+                            <span class="score-value" id="compare-pre">0</span>
+                        </div>
+                        <div class="score-arrow">→</div>
+                        <div class="score-box post">
+                            <span class="score-label">Post-Test</span>
+                            <span class="score-value" id="compare-post">0</span>
+                        </div>
+                        <div class="improvement-badge" id="improvement-badge">
+                            +0% Improvement!
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-large" id="view-certificate">View Your Certificate →</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Certificate Screen -->
+        <div id="screen-certificate" class="screen">
+            <div class="certificate-container">
+                <div class="certificate" id="certificate">
+                    <div class="certificate-border">
+                        <div class="certificate-inner">
+                            <div class="cert-header">
+                                <div class="cert-sanskrit">प्रमाणपत्र</div>
+                                <h1>Certificate of Achievement</h1>
+                                <div class="cert-subtitle">Sanskrit Etymology Explorer</div>
+                            </div>
+                            
+                            <div class="cert-body">
+                                <p class="cert-presented">This is to certify that</p>
+                                <div class="cert-name" id="cert-name">Student Name</div>
+                                <p class="cert-text">has successfully completed the</p>
+                                <div class="cert-course">Sanskit: Word Roots Journey</div>
+                                <p class="cert-text">demonstrating knowledge of Sanskrit etymology and its influence on English and Chinese languages.</p>
+                            </div>
+
+                            <div class="cert-stats">
+                                <div class="cert-stat">
+                                    <span class="cert-stat-value" id="cert-pre-score">0</span>
+                                    <span class="cert-stat-label">Pre-Test Score</span>
+                                </div>
+                                <div class="cert-stat highlight">
+                                    <span class="cert-stat-value" id="cert-post-score">0</span>
+                                    <span class="cert-stat-label">Post-Test Score</span>
+                                </div>
+                                <div class="cert-stat">
+                                    <span class="cert-stat-value" id="cert-improvement">+0%</span>
+                                    <span class="cert-stat-label">Improvement</span>
+                                </div>
+                                <div class="cert-stat">
+                                    <span class="cert-stat-value" id="cert-words-learned">0</span>
+                                    <span class="cert-stat-label">Words Learned</span>
+                                </div>
+                            </div>
+
+                            <div class="cert-footer">
+                                <div class="cert-date" id="cert-date">January 6, 2026</div>
+                                <div class="cert-seal">🏅</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="certificate-actions">
+                    <button class="btn-secondary" id="cert-back">Back to Menu</button>
+                    <button class="btn-primary" id="cert-download">Download Certificate</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Menu Screen -->
+        <div id="screen-menu" class="screen">
+            <header class="main-header">
+                <h1 class="logo">
+                    <span class="logo-sanskrit">संस्कृत</span>
+                    <span class="logo-main">Sanskit</span>
+                    <span class="logo-sub">Word Roots Journey</span>
+                </h1>
+                <p class="tagline">Discover the ancient roots connecting languages across continents</p>
+            </header>
+
+            <nav class="game-modes">
+                <button class="mode-card" data-mode="journey">
+                    <div class="mode-icon">🌿</div>
+                    <h2>Word Journey</h2>
+                    <p>Trace words from Sanskrit through history to modern languages</p>
+                    <span class="mode-difficulty">Explore</span>
+                </button>
+                
+                <button class="mode-card" data-mode="detective">
+                    <div class="mode-icon">🔍</div>
+                    <h2>Etymology Detective</h2>
+                    <p>Solve puzzles and uncover hidden word origins</p>
+                    <span class="mode-difficulty">Puzzle</span>
+                </button>
+                
+                <button class="mode-card" data-mode="match">
+                    <div class="mode-icon">⚡</div>
+                    <h2>Quick Match</h2>
+                    <p>Fast-paced matching game to test your knowledge</p>
+                    <span class="mode-difficulty">Challenge</span>
+                </button>
+
+                <button class="mode-card" data-mode="quiz">
+                    <div class="mode-icon">📜</div>
+                    <h2>Quiz Master</h2>
+                    <p>Progressive quiz with increasing difficulty</p>
+                    <span class="mode-difficulty">Learn</span>
+                </button>
+            </nav>
+
+            <!-- Learning Progress Section -->
+            <div class="learning-progress-section">
+                <h3>Your Learning Journey</h3>
+                <div class="progress-overview">
+                    <div class="progress-ring-container">
+                        <svg class="progress-ring" viewBox="0 0 100 100">
+                            <circle class="progress-ring-bg" cx="50" cy="50" r="45"/>
+                            <circle class="progress-ring-fill" id="learning-progress-ring" cx="50" cy="50" r="45"/>
+                        </svg>
+                        <div class="progress-ring-text">
+                            <span class="progress-percent" id="learning-percent">0%</span>
+                            <span class="progress-label">Complete</span>
+                        </div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="mini-stat">
+                            <span class="mini-stat-value" id="stat-words">0</span>
+                            <span class="mini-stat-label">Words Learned</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value" id="stat-games">0</span>
+                            <span class="mini-stat-label">Games Played</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value" id="stat-score">0</span>
+                            <span class="mini-stat-label">Total Score</span>
+                        </div>
+                        <div class="mini-stat">
+                            <span class="mini-stat-value" id="stat-pretest">-</span>
+                            <span class="mini-stat-label">Pre-Test Score</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Assessment Button -->
+            <div class="final-assessment-section" id="final-assessment-section">
+                <div class="assessment-card" id="posttest-card">
+                    <div class="assessment-icon">🎓</div>
+                    <div class="assessment-info">
+                        <h3>Final Assessment</h3>
+                        <p id="assessment-status">Complete more activities to unlock</p>
+                    </div>
+                    <button class="btn-primary" id="take-posttest" disabled>Take Test</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Word Journey Screen -->
+        <div id="screen-journey" class="screen">
+            <header class="game-header">
+                <button class="btn-back" aria-label="Back to menu">←</button>
+                <h2>Word Journey</h2>
+                <div class="journey-progress">
+                    <span id="journey-current">1</span> / <span id="journey-total">10</span>
+                </div>
+            </header>
+
+            <main class="journey-content">
+                <div class="journey-word-display">
+                    <div class="origin-badge">Sanskrit Origin</div>
+                    <div class="sanskrit-word" id="journey-sanskrit"></div>
+                    <div class="sanskrit-romanized" id="journey-romanized"></div>
+                    <div class="sanskrit-meaning" id="journey-original-meaning"></div>
+                </div>
+
+                <div class="journey-path">
+                    <div class="path-line"></div>
+                    <div class="path-nodes" id="journey-path-nodes">
+                        <!-- Dynamically generated -->
+                    </div>
+                </div>
+
+                <div class="journey-destination">
+                    <div class="destination-question" id="journey-question"></div>
+                    <div class="destination-options" id="journey-options">
+                        <!-- Options generated here -->
+                    </div>
+                </div>
+
+                <div class="journey-result hidden" id="journey-result">
+                    <div class="result-icon"></div>
+                    <div class="result-text"></div>
+                    <div class="result-explanation"></div>
+                    <button class="btn-primary" id="journey-next">Continue Journey →</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Etymology Detective Screen -->
+        <div id="screen-detective" class="screen">
+            <header class="game-header">
+                <button class="btn-back" aria-label="Back to menu">←</button>
+                <h2>Etymology Detective</h2>
+                <div class="detective-score">
+                    <span class="score-icon">🔎</span>
+                    <span id="detective-score">0</span> pts
+                </div>
+            </header>
+
+            <main class="detective-content">
+                <div class="detective-case" id="detective-case">
+                    <div class="case-number">Case #<span id="case-num">1</span></div>
+                    <div class="case-title" id="case-title"></div>
+                </div>
+
+                <div class="detective-clues" id="detective-clues">
+                    <!-- Clues revealed progressively -->
+                </div>
+
+                <div class="detective-input-area">
+                    <div class="suspect-words" id="suspect-words">
+                        <!-- Word options to choose from -->
+                    </div>
+                    
+                    <div class="detective-guess">
+                        <input type="text" id="detective-answer" placeholder="Type your answer or click a suspect word..." autocomplete="off">
+                        <button class="btn-primary" id="detective-submit">Solve Case</button>
+                    </div>
+                </div>
+
+                <div class="detective-reveal hidden" id="detective-reveal">
+                    <div class="reveal-result"></div>
+                    <div class="reveal-story"></div>
+                    <button class="btn-primary" id="detective-next">Next Case →</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Quick Match Screen -->
+        <div id="screen-match" class="screen">
+            <header class="game-header">
+                <button class="btn-back" aria-label="Back to menu">←</button>
+                <h2>Quick Match</h2>
+                <div class="match-stats">
+                    <div class="timer" id="match-timer">60</div>
+                    <div class="match-score">
+                        <span id="match-score">0</span> pts
+                    </div>
+                </div>
+            </header>
+
+            <main class="match-content">
+                <div class="match-instruction" id="match-instruction">
+                    Match the modern word with its Sanskrit root!
+                </div>
+
+                <div class="match-arena">
+                    <div class="match-column" id="match-modern">
+                        <h3>Modern Words</h3>
+                        <div class="match-cards" id="modern-cards"></div>
+                    </div>
+                    
+                    <div class="match-column" id="match-sanskrit">
+                        <h3>Sanskrit Roots</h3>
+                        <div class="match-cards" id="sanskrit-cards"></div>
+                    </div>
+                </div>
+
+                <div class="match-feedback" id="match-feedback"></div>
+            </main>
+
+            <div class="match-gameover hidden" id="match-gameover">
+                <h2>Time's Up!</h2>
+                <div class="final-score">
+                    <span class="score-label">Final Score</span>
+                    <span class="score-value" id="final-match-score">0</span>
+                </div>
+                <div class="matches-made">
+                    <span id="matches-correct">0</span> correct matches
+                </div>
+                <div class="gameover-actions">
+                    <button class="btn-secondary" id="match-menu">Back to Menu</button>
+                    <button class="btn-primary" id="match-retry">Play Again</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quiz Master Screen -->
+        <div id="screen-quiz" class="screen">
+            <header class="game-header">
+                <button class="btn-back" aria-label="Back to menu">←</button>
+                <h2>Quiz Master</h2>
+                <div class="quiz-progress-bar">
+                    <div class="progress-fill" id="quiz-progress-fill"></div>
+                </div>
+            </header>
+
+            <main class="quiz-content">
+                <div class="quiz-level-badge" id="quiz-level">Level 1: Beginner</div>
+                
+                <div class="quiz-question-area">
+                    <div class="question-number">Question <span id="quiz-q-num">1</span></div>
+                    <div class="question-text" id="quiz-question"></div>
+                    
+                    <div class="quiz-word-display" id="quiz-word-display"></div>
+                </div>
+
+                <div class="quiz-options" id="quiz-options">
+                    <!-- Options generated here -->
+                </div>
+
+                <div class="quiz-result hidden" id="quiz-result">
+                    <div class="result-badge"></div>
+                    <div class="result-info">
+                        <div class="correct-answer" id="quiz-correct-answer"></div>
+                        <div class="etymology-note" id="quiz-etymology"></div>
+                    </div>
+                    <button class="btn-primary" id="quiz-next">Next Question →</button>
+                </div>
+
+                <div class="quiz-streak">
+                    <span class="streak-icon">🔥</span>
+                    <span id="quiz-streak">0</span> streak
+                </div>
+            </main>
+
+            <div class="quiz-complete hidden" id="quiz-complete">
+                <div class="completion-badge">🎓</div>
+                <h2>Quiz Complete!</h2>
+                <div class="quiz-stats">
+                    <div class="stat-row">
+                        <span>Correct Answers</span>
+                        <span id="quiz-correct-count">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Best Streak</span>
+                        <span id="quiz-best-streak">0</span>
+                    </div>
+                    <div class="stat-row">
+                        <span>Score Earned</span>
+                        <span id="quiz-score-earned">0</span>
+                    </div>
+                </div>
+                <div class="quiz-complete-actions">
+                    <button class="btn-secondary" id="quiz-menu">Back to Menu</button>
+                    <button class="btn-primary" id="quiz-continue">Continue Learning</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Word Detail Modal -->
+        <div id="word-modal" class="modal hidden">
+            <div class="modal-content">
+                <button class="modal-close">×</button>
+                <div class="modal-header">
+                    <div class="modal-sanskrit" id="modal-sanskrit"></div>
+                    <div class="modal-romanized" id="modal-romanized"></div>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-section">
+                        <h4>Original Meaning</h4>
+                        <p id="modal-meaning"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Language Journey</h4>
+                        <div id="modal-journey"></div>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Cultural Context</h4>
+                        <p id="modal-context"></p>
+                    </div>
+                    <div class="modal-section">
+                        <h4>Related Words</h4>
+                        <div id="modal-related"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Toast -->
+        <div id="achievement-toast" class="achievement-toast hidden">
+            <div class="achievement-icon">🏆</div>
+            <div class="achievement-text">
+                <div class="achievement-title"></div>
+                <div class="achievement-desc"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
